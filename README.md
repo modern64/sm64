@@ -10,6 +10,10 @@ The game code is statically recompiled from the N64 binary with
 rendered with [RT64](https://github.com/rt64/rt64). Symbols and function
 boundaries come from the [SM64 decompilation](https://github.com/n64decomp/sm64).
 
+**Status:** boots and runs: intro, title screen (Mario head), attract-mode
+demos and audio work on Linux x86-64. Gameplay, saving and the Raspberry Pi
+(aarch64) build are not tested yet.
+
 > **Bring your own ROM.** This repository contains no game assets or ROM data.
 > You need a legally obtained copy of Super Mario 64 (US, `.z64`).
 
@@ -77,6 +81,28 @@ F11 or Alt+Enter toggles it.
 
 Default controls: left stick / WASD to move, A (X key), B (C key), Z (Z key),
 Start (Enter), L/R (Q/E), C buttons on the right stick / IJKL.
+
+To run without a display (for testing), use gamescope's headless backend,
+and `gamescopectl screenshot out.png` to capture frames:
+
+```sh
+gamescope --backend headless -W 640 -H 480 -- build/sm64
+```
+
+### Port-specific code
+
+Most of the game runs as recompiled, unmodified. The port replaces or
+corrects a few things (`src/game/`, `src/main/register_overlays.cpp`):
+
+- `osMapTLB`: Goddard (the Mario head) maps its data through the TLB; the
+  port copies the mapped page to its virtual address.
+- `wait_for_audio_frames`: spins waiting for the sound thread, which would
+  deadlock under the runtime's cooperative scheduling; replaced with a
+  yielding version.
+- Code sections are registered at their linked addresses (the runtime assumes
+  the boot segment is contiguous, which `.engine` is not).
+- Static functions aren't in the decomp ELF's symbol table, so
+  `tools/mdebug_static_funcs.py` reads them from its `.mdebug` section.
 
 ## License
 
