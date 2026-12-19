@@ -112,7 +112,7 @@ namespace {
     }
 
     std::filesystem::path data_path() {
-        char* pref = SDL_GetPrefPath("Modern64", "sm64");
+        char* pref = SDL_GetPrefPath("modern64", "sm64");
         if (pref == nullptr) {
             return std::filesystem::current_path();
         }
