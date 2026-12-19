@@ -7,6 +7,7 @@
 .section .text, "ax"
 
 glabel osWritebackDCacheAll
+.type osWritebackDCacheAll, @function
     li    $t0, K0BASE
     li    $t2, 8192
     addu  $t1, $t0, $t2
@@ -21,3 +22,6 @@ glabel osWritebackDCacheAll
 
     nop
     nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osWritebackDCacheAll, . - osWritebackDCacheAll

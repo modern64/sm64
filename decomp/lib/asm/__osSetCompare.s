@@ -11,6 +11,7 @@
 #ifdef VERSION_CN
 
 glabel __osSetCompare
+.type __osSetCompare, @function
     addiu $sp, $sp, -0x38
     sd    $ra, 0x30($sp)
     sd    $fp, 0x28($sp)
@@ -58,8 +59,12 @@ glabel __osSetCompare
 #else
 
 glabel __osSetCompare
+.type __osSetCompare, @function
     mtc0  $a0, C0_COMPARE
     jr    $ra
      nop
 
 #endif
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size __osSetCompare, . - __osSetCompare

@@ -9,6 +9,7 @@
 .section .text, "ax"
 
 glabel bzero
+.type bzero, @function
 
 #ifdef VERSION_CN
     negu  $v1, $a0
@@ -100,3 +101,5 @@ glabel bzero
     jr    $ra
 #endif
 
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size bzero, . - bzero

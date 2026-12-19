@@ -10,6 +10,7 @@
 //also ifdef hell lol
 
 glabel bcopy
+.type bcopy, @function
     beqz  $a2, .L80323A4C
      move  $a3, $a1
 #ifdef VERSION_CN
@@ -432,3 +433,6 @@ glabel bcopy
     nop
     nop
 #endif
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size bcopy, . - bcopy

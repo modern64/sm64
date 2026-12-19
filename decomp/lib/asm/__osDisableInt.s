@@ -9,6 +9,7 @@
 
 
 glabel __osDisableInt
+.type __osDisableInt, @function
 #ifdef VERSION_CN
     la    $t2, __OSGlobalIntMask
     lw    $t3, ($t2)
@@ -38,3 +39,5 @@ glabel __osDisableInt
     jr    $ra
      nop
 
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size __osDisableInt, . - __osDisableInt

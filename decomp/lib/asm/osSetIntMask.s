@@ -10,6 +10,7 @@
 .section .text, "ax"
 
 glabel osSetIntMask
+.type osSetIntMask, @function
 #if defined(VERSION_EU) || defined(VERSION_SH) || defined(VERSION_CN)
     mfc0  $t4, $12
     andi  $v0, $t4, OS_IM_CPU
@@ -69,6 +70,8 @@ glabel osSetIntMask
     jr    $ra
      nop
 
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osSetIntMask, . - osSetIntMask
 
 .section .rodata
 

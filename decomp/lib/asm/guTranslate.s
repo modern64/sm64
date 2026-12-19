@@ -11,6 +11,7 @@
 .balign 16
 
 glabel guTranslate
+.type guTranslate, @function
     li    $at, 0x47800000 // 65536.000000
     mtc1  $at, $f4
     mtc1  $a1, $f6
@@ -62,4 +63,7 @@ glabel guTranslate
     jr    $ra
      sw    $t0, 8($a0)
 
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size guTranslate, . - guTranslate
 #endif
