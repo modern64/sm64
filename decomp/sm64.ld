@@ -1338,6 +1338,10 @@ SECTIONS
     }
     END_SEG(assets)
 
+    /* IDO debug symbol tables. Not loaded, so the ROM is unaffected; kept because
+     * they are the only record of static functions, which N64Recomp needs. */
+    .mdebug 0 : { *(.mdebug); }
+
     /* Discard everything not specifically mentioned above. */
     /DISCARD/ :
     {
