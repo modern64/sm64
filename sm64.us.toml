@@ -11,5 +11,15 @@ output_func_path = "RecompiledFuncs"
 functions_per_output_file = 50
 
 [patches]
-stubs = []
-ignored = []
+stubs = [
+    # Unused, and its `lw $zero, 0($t6)` makes N64Recomp emit `0 = MEM_W(...)`.
+    "unused_8031E568",
+]
+ignored = [
+    # libultra debug-server code, unused in the retail game. N64Recomp
+    # already skips the rest of kdebugserver/rdb, so these would call missing
+    # functions (send, string_to_u32, __osGetCause).
+    "process_command_memory",
+    "process_command_register",
+    "__osSyncPutChars",
+]
