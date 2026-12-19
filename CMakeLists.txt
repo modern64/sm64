@@ -15,6 +15,7 @@ if (NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
 endif()
 
 if (NOT EXISTS ${CMAKE_SOURCE_DIR}/RecompiledFuncs/recomp_overlays.inl OR
+    NOT EXISTS ${CMAKE_SOURCE_DIR}/RecompiledFuncs/sm64_symbols.h OR
     NOT EXISTS ${CMAKE_SOURCE_DIR}/rsp/aspMain.cpp)
     message(FATAL_ERROR
         "Recompiled code not found. Generate it from your ROM first:\n"
@@ -64,12 +65,14 @@ add_executable(sm64
     src/main/audio.cpp
     src/main/input.cpp
     src/main/register_overlays.cpp
+    src/game/audio.cpp
     src/game/tlb.cpp
     rsp/aspMain.cpp
 )
 
 target_include_directories(sm64 PRIVATE
     ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/RecompiledFuncs
     ${RUNTIME_INCLUDES}
     ${CMAKE_SOURCE_DIR}/lib/rt64/src
     ${CMAKE_SOURCE_DIR}/lib/rt64/src/contrib

@@ -181,6 +181,7 @@ int main(int argc, char** argv) {
         .is_enabled = true,
         .entrypoint_address = get_entrypoint_address(),
         .entrypoint = recomp_entrypoint,
+        .on_init_callback = sm64::load_code_sections,
     };
     recomp::register_game(game);
     sm64::register_overlays();

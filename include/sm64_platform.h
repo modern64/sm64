@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "recomp.h"
 #include "ultramodern/input.hpp"
 
 union SDL_Event;
@@ -29,6 +30,8 @@ namespace sm64::input {
 
 namespace sm64 {
     void register_overlays();
+    // GameEntry::on_init_callback: register code sections at their real addresses.
+    void load_code_sections(uint8_t* rdram, recomp_context* ctx);
 }
 
 #endif
