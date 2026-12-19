@@ -27,6 +27,8 @@ demos and audio work on Linux x86-64. Gameplay, saving and the Raspberry Pi
 | `lib/rt64`             | Submodule: RT64 renderer.                                            |
 | `sm64.us.toml`         | N64Recomp config: recompiles the decomp ELF into `RecompiledFuncs/`. |
 | `aspMain.us.toml`      | RSPRecomp config: recompiles the audio microcode into `rsp/`.        |
+| `install.sh`           | Generates, builds and installs the game to `~/.local/share/modern64/sm64/`. |
+| `play.sh`              | Runs the installed game.                                             |
 | `tools/generate.sh`    | Runs the whole generation step from your ROM.                       |
 | `src/`, `include/`     | The port: SDL window/audio/input, RT64 renderer glue, game fixes.    |
 
@@ -49,7 +51,22 @@ git submodule update --init --recursive
   `mips-linux-gnu-`) and Python 3, as for the decomp itself (see
   [`decomp/README.md`](decomp/README.md))
 
-### 1. Generate the recompiled code
+### Install and play
+
+```sh
+./install.sh path/to/sm64.us.z64   # first time; later just ./install.sh
+./play.sh                          # any arguments go to the game, e.g. --fullscreen
+```
+
+`install.sh` runs the steps below and installs to
+`~/.local/share/modern64/sm64/` (`$XDG_DATA_HOME/modern64/sm64/` if set). That
+folder is also the game's data folder: it holds the game, a copy of
+`play.sh`, your ROM as the game stores it (`sm64.n64.us.z64`) and saves.
+F11 or Alt+Enter toggles fullscreen.
+
+### Building by hand
+
+#### 1. Generate the recompiled code
 
 ```sh
 tools/generate.sh path/to/sm64.us.z64
@@ -60,7 +77,7 @@ RSPRecomp, and writes `RecompiledFuncs/` and `rsp/aspMain.cpp`. The output is
 plain C/C++ that doesn't depend on the platform, so it can be generated once
 on a PC and then cross-compiled (e.g. for the Raspberry Pi).
 
-### 2. Build the port
+#### 2. Build the port
 
 ```sh
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -68,16 +85,14 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build
 ```
 
-### 3. Run
+#### 3. Run
 
 ```sh
 build/sm64 --rom path/to/sm64.us.z64   # first run: validates and stores the ROM
 build/sm64                             # afterwards
 ```
 
-The ROM copy and saves live in the per-user data folder
-(`~/.local/share/Modern64/sm64/` on Linux). `--fullscreen` starts fullscreen;
-F11 or Alt+Enter toggles it.
+The build uses the same data folder as the installed game.
 
 Default controls: left stick / WASD to move, A (X key), B (C key), Z (Z key),
 Start (Enter), L/R (Q/E), C buttons on the right stick / IJKL.

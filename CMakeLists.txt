@@ -104,3 +104,8 @@ target_link_libraries(sm64 PRIVATE
     Threads::Threads
     ${CMAKE_DL_LIBS}
 )
+
+# Install layout (see install.sh): the binary and its launcher sit in the game's
+# data folder, ~/.local/share/modern64/sm64/, alongside the stored ROM and saves.
+install(TARGETS sm64 RUNTIME DESTINATION . COMPONENT sm64)
+install(PROGRAMS play.sh DESTINATION . COMPONENT sm64)
