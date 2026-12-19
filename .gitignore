@@ -22,3 +22,6 @@ cmake-build-*/
 *.swp
 compile_commands.json
 .cache/
+
+# Host tool build (tools/generate.sh)
+build-tools/
