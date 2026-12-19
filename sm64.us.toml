@@ -1,0 +1,15 @@
+# N64Recomp config for Super Mario 64 (US).
+#
+# Symbols and function boundaries come from the decomp's matching ELF, so
+# build the decomp first (see README). Paths are relative to this file.
+
+[input]
+entrypoint = 0x80246000
+elf_path = "decomp/build/us/sm64.us.elf"
+output_func_path = "RecompiledFuncs"
+# Group many functions per file to keep compile times down.
+functions_per_output_file = 50
+
+[patches]
+stubs = []
+ignored = []
