@@ -7,6 +7,7 @@
 .section .text, "ax"
 
 glabel __osProbeTLB
+.type __osProbeTLB, @function
     mfc0  $t0, $10
     andi  $t1, $t0, 0xff
     li    $at, 0xFFFFE000
@@ -57,3 +58,6 @@ glabel __osProbeTLB
     mtc0  $t0, $10
     jr    $ra
      nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size __osProbeTLB, . - __osProbeTLB

@@ -9,6 +9,7 @@
 
 // void osMapTLB(s32 index, OSPageMask pm, void *vaddr, u32 evenpaddr, u32 oddpaddr, s32 asid);
 glabel osMapTLB
+.type osMapTLB, @function
     mfc0  $t0, $10
     mtc0  $a0, $0
     mtc0  $a1, $5
@@ -60,3 +61,5 @@ glabel osMapTLB
     nop
     nop
 
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osMapTLB, . - osMapTLB

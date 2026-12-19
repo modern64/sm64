@@ -22,3 +22,7 @@ cmake-build-*/
 *.swp
 compile_commands.json
 .cache/
+
+# Host tool build (tools/generate.sh)
+build-tools/
+sm64.us.generated.toml

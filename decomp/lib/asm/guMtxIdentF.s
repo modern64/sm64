@@ -10,6 +10,7 @@
 .balign 32
 
 glabel guMtxIdentF
+.type guMtxIdentF, @function
     lui   $t0, 0x3f80
     sw    $t0, ($a0)
     sw    $zero, 4($a0)
@@ -29,4 +30,7 @@ glabel guMtxIdentF
     jr    $ra
      sw    $t0, 0x3c($a0)
 
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size guMtxIdentF, . - guMtxIdentF
 #endif

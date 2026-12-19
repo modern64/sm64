@@ -7,6 +7,7 @@
 .section .text, "ax"
 // cache related
 glabel __os_eu_802ef550
+.type __os_eu_802ef550, @function
     lui     $t0,0x8000
     li      $t2,0x2000
     addu    $t1,$t0,$t2
@@ -19,3 +20,6 @@ glabel __os_eu_802ef550
     nop
     nop
     nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size __os_eu_802ef550, . - __os_eu_802ef550

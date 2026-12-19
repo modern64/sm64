@@ -6,6 +6,7 @@
 .section .text, "ax"
 
 glabel osWritebackDCache
+.type osWritebackDCache, @function
     blez  $a1, .osWritebackDCacheReturn
      nop
     li    $t3, 8192
@@ -41,3 +42,6 @@ glabel osWritebackDCache
      addiu $t0, 0x10 // addiu $t0, $t0, 0x10
     jr    $ra
      nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osWritebackDCache, . - osWritebackDCache

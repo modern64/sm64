@@ -7,6 +7,7 @@
 .section .text, "ax"
 
 glabel __osRestoreInt
+.type __osRestoreInt, @function
     mfc0  $t0, C0_SR
     or    $t0, $t0, $a0
     mtc0  $t0, C0_SR
@@ -14,3 +15,6 @@ glabel __osRestoreInt
     nop
     jr    $ra
      nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size __osRestoreInt, . - __osRestoreInt

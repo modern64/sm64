@@ -11,6 +11,7 @@
 .balign 32
 
 glabel guMtxF2L
+.type guMtxF2L, @function
     li    $at, 0x47800000 // 65536.000000
     mtc1  $at, $f0
     lui   $t9, 0xffff
@@ -43,4 +44,7 @@ glabel guMtxF2L
     nop
     nop
 
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size guMtxF2L, . - guMtxF2L
 #endif

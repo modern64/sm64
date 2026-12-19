@@ -10,6 +10,10 @@ The game code is statically recompiled from the N64 binary with
 rendered with [RT64](https://github.com/rt64/rt64). Symbols and function
 boundaries come from the [SM64 decompilation](https://github.com/n64decomp/sm64).
 
+**Status:** boots and runs: intro, title screen (Mario head), attract-mode
+demos and audio work on Linux x86-64. Gameplay, saving and the Raspberry Pi
+(aarch64) build are not tested yet.
+
 > **Bring your own ROM.** This repository contains no game assets or ROM data.
 > You need a legally obtained copy of Super Mario 64 (US, `.z64`).
 
@@ -21,9 +25,13 @@ boundaries come from the [SM64 decompilation](https://github.com/n64decomp/sm64)
 | `lib/N64ModernRuntime` | Submodule: runtime for recompiled code (`librecomp`, `ultramodern`). |
 | `lib/N64ModernRuntime/N64Recomp` | Nested submodule: the recompiler (`N64Recomp`, `RSPRecomp`). Pinned by the runtime so generated code always matches it. |
 | `lib/rt64`             | Submodule: RT64 renderer.                                            |
+| `sm64.us.toml`         | N64Recomp config: recompiles the decomp ELF into `RecompiledFuncs/`. |
+| `aspMain.us.toml`      | RSPRecomp config: recompiles the audio microcode into `rsp/`.        |
+| `tools/generate.sh`    | Runs the whole generation step from your ROM.                       |
+| `src/`, `include/`     | The port: SDL window/audio/input, RT64 renderer glue, game fixes.    |
 
-Port sources, the recompiler config and build files will be added at the top
-level as the port takes shape.
+`RecompiledFuncs/` and `rsp/*.cpp` are generated from your ROM and are never
+committed.
 
 ## Getting started
 
@@ -33,10 +41,68 @@ git clone --recursive https://github.com/modern64/sm64.git
 git submodule update --init --recursive
 ```
 
-### Building the decomp
+### Requirements
 
-See [`decomp/README.md`](decomp/README.md). In short, put your ROM at
-`decomp/baserom.us.z64` and run `make` from `decomp/`.
+- CMake 3.20+, Ninja, and Clang (recommended) or GCC with C++20
+- SDL2 development files, and a Vulkan driver
+- For the generation step: a MIPS binutils toolchain (`mips64-elf-` or
+  `mips-linux-gnu-`) and Python 3, as for the decomp itself (see
+  [`decomp/README.md`](decomp/README.md))
+
+### 1. Generate the recompiled code
+
+```sh
+tools/generate.sh path/to/sm64.us.z64
+```
+
+This checks the ROM, builds the decomp's matching ELF, builds N64Recomp and
+RSPRecomp, and writes `RecompiledFuncs/` and `rsp/aspMain.cpp`. The output is
+plain C/C++ that doesn't depend on the platform, so it can be generated once
+on a PC and then cross-compiled (e.g. for the Raspberry Pi).
+
+### 2. Build the port
+
+```sh
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+cmake --build build
+```
+
+### 3. Run
+
+```sh
+build/sm64 --rom path/to/sm64.us.z64   # first run: validates and stores the ROM
+build/sm64                             # afterwards
+```
+
+The ROM copy and saves live in the per-user data folder
+(`~/.local/share/Modern64/sm64/` on Linux). `--fullscreen` starts fullscreen;
+F11 or Alt+Enter toggles it.
+
+Default controls: left stick / WASD to move, A (X key), B (C key), Z (Z key),
+Start (Enter), L/R (Q/E), C buttons on the right stick / IJKL.
+
+To run without a display (for testing), use gamescope's headless backend,
+and `gamescopectl screenshot out.png` to capture frames:
+
+```sh
+gamescope --backend headless -W 640 -H 480 -- build/sm64
+```
+
+### Port-specific code
+
+Most of the game runs as recompiled, unmodified. The port replaces or
+corrects a few things (`src/game/`, `src/main/register_overlays.cpp`):
+
+- `osMapTLB`: Goddard (the Mario head) maps its data through the TLB; the
+  port copies the mapped page to its virtual address.
+- `wait_for_audio_frames`: spins waiting for the sound thread, which would
+  deadlock under the runtime's cooperative scheduling; replaced with a
+  yielding version.
+- Code sections are registered at their linked addresses (the runtime assumes
+  the boot segment is contiguous, which `.engine` is not).
+- Static functions aren't in the decomp ELF's symbol table, so
+  `tools/mdebug_static_funcs.py` reads them from its `.mdebug` section.
 
 ## License
 

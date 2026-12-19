@@ -7,6 +7,7 @@
 #ifdef VERSION_CN
 
 glabel osGetCount
+.type osGetCount, @function
     addiu $sp, $sp, -0x38
     sd    $ra, 0x30($sp)
     sd    $fp, 0x28($sp)
@@ -74,6 +75,7 @@ glabel osGetCount
 #else
 
 glabel osGetCount
+.type osGetCount, @function
     mfc0  $v0, $9
     jr    $ra
      nop
@@ -81,3 +83,6 @@ glabel osGetCount
     nop
 
 #endif
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osGetCount, . - osGetCount

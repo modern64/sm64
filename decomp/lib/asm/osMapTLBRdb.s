@@ -7,6 +7,7 @@
 .section .text, "ax"
 
 glabel osMapTLBRdb
+.type osMapTLBRdb, @function
     mfc0  $t0, $10
     li    $t1, 31
     mtc0  $t1, $0
@@ -33,3 +34,5 @@ glabel osMapTLBRdb
     nop
     nop
 
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osMapTLBRdb, . - osMapTLBRdb

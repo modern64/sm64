@@ -7,6 +7,7 @@
 .section .text, "ax"
 
 glabel osInvalDCache
+.type osInvalDCache, @function
     blez  $a1, .L80323500
      nop
     li    $t3, 8192
@@ -63,3 +64,6 @@ glabel osInvalDCache
      addiu $t0, $t0, 0x10
     jr    $ra
      nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osInvalDCache, . - osInvalDCache

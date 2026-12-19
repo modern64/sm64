@@ -6,6 +6,7 @@
 .section .text, "ax"
 
 glabel osUnmapTLBAll
+.type osUnmapTLBAll, @function
     mfc0  $t0, $10
 #ifdef VERSION_CN
     li    $t1, 30
@@ -32,3 +33,6 @@ glabel osUnmapTLBAll
     mtc0  $t0, $10
     jr    $ra
      nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size osUnmapTLBAll, . - osUnmapTLBAll

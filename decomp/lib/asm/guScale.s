@@ -11,6 +11,7 @@
 .balign 32
 
 glabel guScale
+.type guScale, @function
     li    $at, 0x47800000 // 65536.000000
     mtc1  $at, $f4
     mtc1  $a1, $f6
@@ -52,4 +53,7 @@ glabel guScale
     jr    $ra
      sw    $zero, 0x3c($a0)
 
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size guScale, . - guScale
 #endif

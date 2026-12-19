@@ -8,6 +8,7 @@
 .section .text, "ax"
 
 glabel entry_point
+.type entry_point, @function
 .if VERSION_CN == 1
     lui   $t0, %lo(_mainSegmentNoloadStartHi)
     ori   $t0, %lo(_mainSegmentNoloadStartLo)
@@ -49,3 +50,6 @@ glabel entry_point
     nop
     nop
     nop
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size entry_point, . - entry_point

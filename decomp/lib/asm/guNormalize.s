@@ -8,6 +8,7 @@
 #ifdef VERSION_CN
 
 glabel guNormalize
+.type guNormalize, @function
     lwc1  $f4, ($a0)
     lwc1  $f6, ($a1)
     lwc1  $f8, ($a2)
@@ -30,4 +31,7 @@ glabel guNormalize
     jr    $ra
      swc1  $f4, ($a2)
 
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size guNormalize, . - guNormalize
 #endif
