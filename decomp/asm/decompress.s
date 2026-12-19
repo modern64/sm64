@@ -10,6 +10,7 @@
 // This file is handwritten.
 
 glabel decompress
+.type decompress, @function
 #if !defined(VERSION_JP) && !defined(VERSION_US)
     lw    $a3, 8($a0)
     lw    $t9, 0xc($a0)
@@ -102,3 +103,6 @@ glabel decompress
     jr    $ra
      nop
 #endif
+
+// Function type and size let static recompilers (N64Recomp) find this function.
+.size decompress, . - decompress
