@@ -9,6 +9,10 @@ elf_path = "decomp/build/us/sm64.us.elf"
 output_func_path = "RecompiledFuncs"
 # Group many functions per file to keep compile times down.
 functions_per_output_file = 50
+# Static functions: IDO leaves them out of the ELF symbol table, so
+# tools/generate.sh reads them from the decomp's .mdebug section
+# (tools/mdebug_static_funcs.py) and adds them here as `manual_funcs`,
+# writing the result to sm64.us.generated.toml for N64Recomp.
 
 [patches]
 stubs = [
@@ -22,4 +26,9 @@ ignored = [
     "process_command_memory",
     "process_command_register",
     "__osSyncPutChars",
+    # Unused static function; calls __d_to_ull, which N64Recomp skips.
+    "unused_get_elapsed_time",
+    # Replaced in src/game/audio.cpp: busy-waits for the sound thread, which
+    # deadlocks under the runtime's cooperative thread scheduling.
+    "wait_for_audio_frames",
 ]
