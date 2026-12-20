@@ -3,6 +3,7 @@
 #
 #   ./play.sh                # play
 #   ./play.sh --fullscreen   # any arguments are passed to the game
+#   ./play.sh --version jp   # play another installed version (us, jp, eu)
 #
 # install.sh puts a copy of this script next to the game, so it works from the
 # repository or from the install folder.
