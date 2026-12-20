@@ -22,4 +22,7 @@ stubs = [
 ignored = [
     # Unused static function; calls __d_to_ull, which N64Recomp skips.
     "unused_get_elapsed_time",
+    # Replaced in src/game/audio.cpp: sets up the audio driver for 50 Hz
+    # (PAL), but the runtime's VI runs at 60 Hz.
+    "port_eu_init",
 ]

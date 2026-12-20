@@ -5,6 +5,7 @@
 // sm64_symbols.h.
 
 #include <cstdint>
+#include <cstring>
 
 #include "recomp.h"
 #include "sm64_symbols.h" // generated: RecompiledFuncs/<version>/sm64_symbols.h
@@ -36,3 +37,25 @@ extern "C" void wait_for_audio_frames(uint8_t* rdram, recomp_context* ctx) {
 }
 #endif
 
+// void port_eu_init(void)    (decomp/src/audio/port_eu.c, Europe)
+//
+// audio_init() sets the audio driver's frame rate to 50 Hz (PAL), with a frame
+// length of 20.03 ms, just before calling this. The runtime's VI, which paces
+// the audio thread, always runs at 60 Hz, so the driver would make 6/5 of the
+// audio that plays and the excess would be dropped. Use the 60 Hz values the
+// Shindou (NTSC) release of the same driver sets instead (load_sh.c), then do
+// what the original does.
+#ifdef port_eu_init
+extern "C" void port_eu_init_queues(uint8_t* rdram, recomp_context* ctx);
+
+extern "C" void port_eu_init(uint8_t* rdram, recomp_context* ctx) {
+    const float frame_ms = 16.713f;
+    uint32_t frame_ms_bits;
+    std::memcpy(&frame_ms_bits, &frame_ms, sizeof(frame_ms_bits));
+
+    MEM_W(0, gpr(int32_t(SM64_SYM_D_EU_802298D0))) = frame_ms_bits;
+    MEM_W(0, gpr(int32_t(SM64_SYM_gRefreshRate))) = 60;
+
+    port_eu_init_queues(rdram, ctx);
+}
+#endif
