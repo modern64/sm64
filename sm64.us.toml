@@ -6,7 +6,7 @@
 [input]
 entrypoint = 0x80246000
 elf_path = "decomp/build/us/sm64.us.elf"
-output_func_path = "RecompiledFuncs"
+output_func_path = "RecompiledFuncs/us"
 # Group many functions per file to keep compile times down.
 functions_per_output_file = 50
 # Static functions: IDO leaves them out of the ELF symbol table, so

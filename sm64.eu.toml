@@ -1,0 +1,25 @@
+# N64Recomp config for Super Mario 64 (Europe).
+#
+# Symbols and function boundaries come from the decomp's matching ELF, so
+# build the decomp first (see README). Paths are relative to this file.
+
+[input]
+entrypoint = 0x80241800
+elf_path = "decomp/build/eu/sm64.eu.elf"
+output_func_path = "RecompiledFuncs/eu"
+# Group many functions per file to keep compile times down.
+functions_per_output_file = 50
+# Static functions: IDO leaves them out of the ELF symbol table, so
+# tools/generate.sh reads them from the decomp's .mdebug section
+# (tools/mdebug_static_funcs.py) and adds them here as `manual_funcs`,
+# writing the result to sm64.eu.generated.toml for N64Recomp.
+
+[patches]
+stubs = [
+    # Unused, and its `lw $zero, 0($t6)` makes N64Recomp emit `0 = MEM_W(...)`.
+    "unused_8031E568",
+]
+ignored = [
+    # Unused static function; calls __d_to_ull, which N64Recomp skips.
+    "unused_get_elapsed_time",
+]

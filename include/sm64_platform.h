@@ -28,10 +28,4 @@ namespace sm64::input {
     ultramodern::input::connected_device_info_t get_connected_device_info(int controller_num);
 }
 
-namespace sm64 {
-    void register_overlays();
-    // GameEntry::on_init_callback: register code sections at their real addresses.
-    void load_code_sections(uint8_t* rdram, recomp_context* ctx);
-}
-
 #endif
