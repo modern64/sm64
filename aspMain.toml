@@ -1,7 +1,9 @@
-# RSPRecomp config for SM64's audio microcode (US).
+# RSPRecomp config for SM64's audio microcode.
 #
 # Reads the microcode the decomp assembles from decomp/rsp/audio.s, so no
-# ROM is needed. Paths are relative to this file.
+# ROM is needed. It is the same in the US, Japanese and European versions:
+# tools/generate.sh points rom_file_path at whichever version it built and
+# writes the result to aspMain.generated.toml. Paths are relative to this file.
 
 rom_file_path = "decomp/build/us/rsp/audio.bin"
 text_offset = 0x0

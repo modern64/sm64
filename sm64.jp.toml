@@ -1,0 +1,30 @@
+# N64Recomp config for Super Mario 64 (Japan).
+#
+# Symbols and function boundaries come from the decomp's matching ELF, so
+# build the decomp first (see README). Paths are relative to this file.
+
+[input]
+entrypoint = 0x80246000
+elf_path = "decomp/build/jp/sm64.jp.elf"
+output_func_path = "RecompiledFuncs/jp"
+# Group many functions per file to keep compile times down.
+functions_per_output_file = 50
+# Static functions: IDO leaves them out of the ELF symbol table, so
+# tools/generate.sh reads them from the decomp's .mdebug section
+# (tools/mdebug_static_funcs.py) and adds them here as `manual_funcs`,
+# writing the result to sm64.jp.generated.toml for N64Recomp.
+
+[patches]
+ignored = [
+    # libultra debug-server code, unused in the retail game. N64Recomp
+    # already skips the rest of kdebugserver/rdb, so these would call missing
+    # functions (send, string_to_u32, __osGetCause).
+    "process_command_memory",
+    "process_command_register",
+    "__osSyncPutChars",
+    # Unused static function; calls __d_to_ull, which N64Recomp skips.
+    "unused_get_elapsed_time",
+    # Replaced in src/game/audio.cpp: busy-waits for the sound thread, which
+    # deadlocks under the runtime's cooperative thread scheduling.
+    "wait_for_audio_frames",
+]
