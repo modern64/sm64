@@ -73,6 +73,11 @@ folder is also the game's data folder: it holds the game, a copy of
 `play.sh`, your ROMs as the game stores them (`sm64.n64.<version>.z64`) and
 saves (one per version). F11 or Alt+Enter toggles fullscreen.
 
+Widescreen and the framerate are set through Modern64 (`modern64 config
+sm64`), which writes them to `modern64.json` in that folder before starting
+the game (see `src/main/settings.cpp`). Without the file, the game plays in
+4:3 at its original framerate.
+
 ### Building by hand
 
 #### 1. Generate the recompiled code
@@ -143,6 +148,13 @@ corrects a few things (`src/game/`, `src/version/code.cpp`):
   version's code with it. The game registers every version with the runtime,
   recognises a ROM's version by its hash, and registers only that version's
   code sections before starting.
+- Widescreen (`src/game/widescreen.cpp`): RT64 widens the 3D view to the
+  window, but the game only draws what a 4:3 screen shows. Hooks that
+  `tools/generate.sh` adds at the start of three functions fill in the rest:
+  `render_game` clears the whole window each frame (the game doesn't, as the
+  skybox covers a 4:3 screen), `draw_skybox_tile_grid` draws the skybox's
+  tiles out to the window's edges, and `obj_is_in_view` culls objects at the
+  window's edges rather than inside them. In 4:3 they do nothing.
 
 ## License
 

@@ -51,6 +51,7 @@ file(GLOB version_markers CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/RecompiledFuncs/
 set(SM64_PER_VERSION_SOURCES
     src/version/code.cpp
     src/game/audio.cpp
+    src/game/widescreen.cpp
 )
 foreach (version IN LISTS SM64_ALL_VERSIONS)
     set(dir ${CMAKE_SOURCE_DIR}/RecompiledFuncs/${version})
@@ -94,6 +95,8 @@ add_executable(sm64
     src/main/render.cpp
     src/main/audio.cpp
     src/main/input.cpp
+    src/main/settings.cpp
+    src/main/widescreen.cpp
     src/game/tlb.cpp
     rsp/aspMain.cpp
 )
