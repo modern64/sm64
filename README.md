@@ -73,6 +73,11 @@ folder is also the game's data folder: it holds the game, a copy of
 `play.sh`, your ROMs as the game stores them (`sm64.n64.<version>.z64`) and
 saves (one per version). F11 or Alt+Enter toggles fullscreen.
 
+Widescreen and the framerate are set through Modern64 (`modern64 config
+sm64`), which writes them to `modern64.json` in that folder before starting
+the game (see `src/main/settings.cpp`). Without the file, the game plays in
+4:3 at its original framerate.
+
 ### Building by hand
 
 #### 1. Generate the recompiled code
