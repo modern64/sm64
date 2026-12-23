@@ -95,6 +95,7 @@ add_executable(sm64
     src/main/audio.cpp
     src/main/input.cpp
     src/main/settings.cpp
+    src/main/widescreen.cpp
     src/game/tlb.cpp
     rsp/aspMain.cpp
 )
