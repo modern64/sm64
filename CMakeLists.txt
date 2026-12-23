@@ -51,6 +51,7 @@ file(GLOB version_markers CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/RecompiledFuncs/
 set(SM64_PER_VERSION_SOURCES
     src/version/code.cpp
     src/game/audio.cpp
+    src/game/widescreen.cpp
 )
 foreach (version IN LISTS SM64_ALL_VERSIONS)
     set(dir ${CMAKE_SOURCE_DIR}/RecompiledFuncs/${version})
