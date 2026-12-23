@@ -92,7 +92,11 @@ namespace {
 #elif defined(RT64_SDL_WINDOW_VULKAN)
         flags |= SDL_WINDOW_VULKAN;
 #endif
-        window = SDL_CreateWindow("Super Mario 64", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 960, flags);
+        // Widescreen fills the window, so give it a widescreen window to fill.
+        bool widescreen = ultramodern::renderer::get_graphics_config().ar_option != ultramodern::renderer::AspectRatio::Original;
+        int width = widescreen ? 1600 : 1280;
+        int height = widescreen ? 900 : 960;
+        window = SDL_CreateWindow("Super Mario 64", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, flags);
         if (window == nullptr) {
             fprintf(stderr, "Failed to create window: %s\n", SDL_GetError());
             ultramodern::error_handling::quick_exit(__FILE__, __LINE__, __FUNCTION__);
